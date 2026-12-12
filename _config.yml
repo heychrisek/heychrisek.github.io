@@ -78,7 +78,7 @@ github_skip_forks: true
 
 # Twitter
 twitter_user: heychrisek
-twitter_tweet_button: true
+twitter_tweet_button: false
 twitter_widget_id: 695237085264007168
 
 # Google +1
