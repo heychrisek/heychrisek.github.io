@@ -3,15 +3,17 @@ layout: post
 title: "2019->2026"
 date: 2026-12-11 22:58:40 -0500
 comments: true
-categories: []
+categories: ["Meta", "AI"] 
 ---
+{% img right /images/2019-2026/posts-per-year.svg 500 Posts per year: 2014 37, 2015 9, 2016 6, 2017 1, 2019 1, 2026 1 %}
+
 I hadn't updated this site since June 2019. 
 
 A lot has changed in seven and a half years. Pandemic came and went. I settled into London (and left). Big family changes. Good times with work and life, bad times, uniquely bad, then better. Things are pretty great at the moment.
 
 You may have noticed technology has also changed. I rarely do more than glance at tech writing these days and still I've seen dozens of posts about how effective LLMs are at mechanical refactors and migrations. We all know this. Why not point Claude at resurrecting a stale blog that hasn't been touched for 7.5 years?
 
-{% img center /images/2019-2026/compare-viewer.png Claude even helped audit the old and migrated versions of the site and provided a quick visual diffing tool %}
+{% img center /images/2019-2026/compare-viewer.png 600 Claude even helped audit the old and migrated versions of the site and provided a quick visual diffing tool %}
 
 And so, in the handful of minutes[^1] while I drafted these words and went to the kitchen, Claude has time-traveled this blog into 2026. Old 2019 (and even as old as 2013/2014-ish) technologies like Octopress 2 and Ruby 1.9 have been replaced by Jekyll 4 and Ruby 3.4. Stable boring technologies like Github Pages (and my writing) have stayed in place.
 
