@@ -28,7 +28,7 @@ Requires Ruby 3.x (tested with 3.4) and Bundler.
 
 ## Write a post
 
-    bundle exec rake new_post["My new post"]
+    bundle exec rake 'new_post[My new post]'
 
 This creates `source/_posts/YYYY-MM-DD-my-new-post.markdown`:
 
