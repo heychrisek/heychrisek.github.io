@@ -1,0 +1,54 @@
+# Builds the site with Jekyll and publishes it to GitHub Pages (cek.io).
+#
+# - Every push to any branch builds the site, so a broken build shows up
+#   before it can be published.
+# - Only pushes to `source` publish. If the build fails, nothing is published
+#   and cek.io keeps serving the previous version.
+#
+# Requires Settings -> Pages -> Source = "GitHub Actions".
+
+name: Build and publish site
+
+on:
+  push:
+  workflow_dispatch:     # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true          # installs and caches the gems from Gemfile.lock
+
+      - name: Build
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    if: github.ref == 'refs/heads/source'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

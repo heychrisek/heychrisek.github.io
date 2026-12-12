@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "An introduction to redis"
-date: 2014-05-06 21:54:09 -0400
+date: 2014-05-07 02:54:09 -0400  # was 2014-05-06 21:54:09; moved so URL and date match the 2014-2019 site
 comments: true
 categories: Ruby Redis Data NoSQL
 ---

@@ -1,41 +1,85 @@
-## What is Octopress?
+# cek.io
 
-Octopress is [Jekyll](https://github.com/mojombo/jekyll) blogging at its finest.
+Source for [cek.io](https://cek.io/), built with [Jekyll 4](https://jekyllrb.com/).
 
-1. **Octopress sports a clean responsive theme** written in semantic HTML5, focused on readability and friendliness toward mobile devices.
-2. **Code blogging is easy and beautiful.** Embed code (with [Solarized](http://ethanschoonover.com/solarized) styling) in your posts from gists, jsFiddle or from your filesystem.
-3. **Third party integration is simple** with built-in support for Pinboard, Delicious, GitHub Repositories, Disqus Comments and Google Analytics.
-4. **It's easy to use.** A collection of rake tasks simplifies development and makes deploying a cinch.
-5. **Ships with great plug-ins** some original and others from the Jekyll community &mdash; tested and improved.
+The site was originally an Octopress 2 blog. This branch rebuilds the same site
+on Jekyll 4 with the same look, URLs, pagination, archives and category pages.
+GitHub Actions builds it and publishes it to GitHub Pages on every push to `source`.
 
-**Note**: Octopress requires a minimum Ruby version of `1.9.3-p0`.
+## Layout
 
-## Documentation
+| Path | What it is |
+|---|---|
+| `source/_posts/` | Blog posts (Markdown) |
+| `source/_layouts/`, `source/_includes/` | Page templates (the original Octopress theme) |
+| `source/stylesheets/screen.css` | Site styles. This is the compiled CSS from the old Sass theme; edit it directly. |
+| `source/index.html` | Home page, including the "Hey there" bio |
+| `source/_includes/custom/footer.html` | Footer |
+| `source/resume.html` | Résumé page (plain HTML) |
+| `plugins/octopress.rb` | Octopress compatibility: Markdown engine, code blocks, tags, filters, category pages |
+| `_config.yml` | Site settings |
 
-Check out [Octopress.org](http://octopress.org/docs) for guides and documentation.
-It should all apply to our current stable version (found in the `master`
-branch). If this is not the case, [please submit a
-fix to our docs repo](https://github.com/octopress/docs).
+## Setup (once)
 
-## Contributing
+Requires Ruby 3.x (tested with 3.4) and Bundler.
 
-[![Build Status](https://travis-ci.org/imathis/octopress.png?branch=master)](https://travis-ci.org/imathis/octopress)
+    bundle config set --local path vendor/bundle
+    bundle install
 
-We love to see people contributing to Octopress, whether it's a bug report, feature suggestion or a pull request. At the moment, we try to keep the core slick and lean, focusing on basic blogging needs, so some of your suggestions might not find their way into Octopress. For those ideas, we started a [list of 3rd party plug-ins](https://github.com/imathis/octopress/wiki/3rd-party-plugins), where you can link your own Octopress plug-in repositories. For the future, we're thinking about ways to easier add them into our main releases.
+## Write a post
 
+    bundle exec rake new_post["My new post"]
 
-## License
-(The MIT License)
+This creates `source/_posts/YYYY-MM-DD-my-new-post.markdown`:
 
-Copyright © 2009-2013 Brandon Mathis
+    ---
+    layout: post
+    title: "My new post"
+    date: 2027-01-15 09:00:00 -0500
+    comments: true
+    categories: ["JavaScript", "Testing"]
+    ---
+    First paragraph (shown on the home page)...
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ‘Software’), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+    <!-- more -->
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+    The rest of the post...
 
-THE SOFTWARE IS PROVIDED ‘AS IS’, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+The URL comes from the date and file name: `/blog/2027/01/15/my-new-post/`.
+Categories each get a page and feed under `/blog/categories/`. Code blocks use
+` ``` lang ` fences, as before. Posts dated in the future are skipped until that date.
 
+## Preview
 
-#### If you want to be awesome.
-- Proudly display the 'Powered by Octopress' credit in the footer.
-- Add your site to the Wiki so we can watch the community grow.
+    bundle exec rake preview
+
+Then open http://127.0.0.1:4000/. It rebuilds as you edit. (`rake build` builds
+once into `public/`, which is not committed.)
+
+## Publish
+
+Push the `source` branch. GitHub Actions (`.github/workflows/pages.yml`) builds
+the site and publishes it to cek.io, usually within a couple of minutes; progress
+is on the repo's Actions tab. If the build fails, nothing is published and the
+previous version stays up.
+
+Pushes to other branches are built but not published, which is a safe way to
+try a bigger change.
+
+To undo a change, `git revert` the commit on `source` and push.
+
+Setup this relies on (GitHub repo settings): Pages -> Source = "GitHub Actions",
+custom domain `cek.io`, and `source` as the default branch.
+
+## Notes on the migration from Octopress
+
+- **Markdown** is still RDiscount (Octopress's engine), with small adjustments in
+  `plugins/octopress.rb` so its output matches the old RDiscount 2.0 (dashes,
+  footnotes, standalone `<br>` lines).
+- **Syntax highlighting** uses Rouge instead of Pygments (no Python needed). It uses
+  the same CSS classes; a few tokens (e.g. method names) are colored slightly differently.
+- **Styles**: Sass/Compass are gone; `screen.css` is the final compiled stylesheet.
+- **Timezone** is `Europe/London`, matching the 2019 build, so post URLs don't change.
+- `source/sitemap.xml` reproduces the old sitemap (Octopress's sitemap plugin is gone).
+- Feed and sitemap dates are the newest post's date, not the build time, so
+  publishing only changes files whose content changed.

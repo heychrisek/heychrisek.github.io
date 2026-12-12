@@ -8,7 +8,8 @@ public
 sass.old
 source.old
 source/_stash
-source/stylesheets/screen.css
 vendor
 node_modules
 .preview-mode
+vendor/bundle
+source/.jekyll-cache

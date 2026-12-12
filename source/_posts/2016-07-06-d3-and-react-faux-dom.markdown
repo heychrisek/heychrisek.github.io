@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "D3 and react faux DOM"
-date: 2016-07-06 19:56:50 -0400
+date: 2016-07-07 00:56:50 -0400  # was 2016-07-06 19:56:50; moved so URL and date match the 2016-2019 site
 comments: true
 categories: ["User Interface", "UI", "JavaScript", "Front End", "React", "D3", "Data Visualization"]
 ---

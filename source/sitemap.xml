@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>
+{%- for post in site.posts reversed %}
+    <url>
+        <loc>{{ site.url }}{{ post.url }}</loc>
+        <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    </url>
+{%- endfor %}
+{%- assign extra_urls = "/|/blog/archives/|/portfolio/|/robots.txt|/downloads/aea_notes.txt" | split: "|" %}
+{%- for url in extra_urls %}
+    <url>
+        <loc>{{ site.url }}{{ url }}</loc>
+        <lastmod>{{ site.posts.first.date | date_to_xmlschema }}</lastmod>
+    </url>
+{%- endfor %}
+</urlset>

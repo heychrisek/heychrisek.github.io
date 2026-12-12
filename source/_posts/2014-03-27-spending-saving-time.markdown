@@ -26,7 +26,7 @@ To determine the <i>next</i> departure time, I need to determine a time from the
 
 The code below is a big part of what enabled the screenshot above. That's good, it works. But it's not pretty.
 
-<code>Time.now</code> is straightforward enough. And <code>.where("departure_time" > ?, \<time\>)</code> makes sense--it's an <a href="http://guides.rubyonrails.org/active_record_querying.html">Active Record query</a> that fires a SQL statement comparing the departure times from the database with the current time. But what about the <code>.change(year: 2000, month: 01, day: 01)</code>, especially with the appended <code>- 18000</code>?
+<code>Time.now</code> is straightforward enough. And <code>.where("departure_time" > ?, &lt;time&gt;)</code> makes sense--it's an <a href="http://guides.rubyonrails.org/active_record_querying.html">Active Record query</a> that fires a SQL statement comparing the departure times from the database with the current time. But what about the <code>.change(year: 2000, month: 01, day: 01)</code>, especially with the appended <code>- 18000</code>?
 
 {% include_code time.rb %}
 

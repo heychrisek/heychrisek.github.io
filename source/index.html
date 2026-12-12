@@ -5,11 +5,11 @@ layout: default
   <article role="article">
     <br />
     <div class="index__header">
-      <span>Hey there. I'm Chris Eaves-Kohlbrenner, a software engineer currently working for Reuters. You can find me on <a href="https://twitter.com/heychrisek">Twitter</a> and <a href="https://github.com/heychrisek">Github</a> or email me at heychrisek at gmail dot com.</span>
+      <span>Hey there. I'm Chris Eaves-Kohlbrenner, a software engineer at <a href="https://thatch.com/jobs">Thatch</a>. You can find me on <a href="https://github.com/heychrisek">Github</a> or email me at heychrisek at gmail dot com.</span>
       <br />
     </div>
     <div id="blog-archives">
-      {% for post in paginator.posts reverse %}
+      {% for post in paginator.posts %}
         {% capture this_year %}{{ post.date | date: "%Y" }}{% endcapture %}
         {% unless year == this_year %}
           {% assign year = this_year %}
