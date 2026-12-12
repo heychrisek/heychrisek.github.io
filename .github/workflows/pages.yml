@@ -30,7 +30,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: .ruby-version
+          ruby-version: '3.4'            # latest 3.4.x; GitHub only provides the newest patch release
           bundler-cache: true          # installs and caches the gems from Gemfile.lock
 
       - name: Build
