@@ -52,7 +52,7 @@ ExtremeProgramming.org defines acceptance tests as follows: "Acceptance tests ar
 <h3>Conclusion</h3>
 CodeClimate describes what they call <a href="http://blog.codeclimate.com/blog/2013/10/09/rails-testing-pyramid/">the Rails Testing Pyramid</a>, depicted below:
 
-{% img left http://blog.codeclimate.com/images/posts/rails-testing-pyramid.png 400 %}
+{% img left /images/low-to-high-testing/rails-testing-pyramid.png 400 %}
 
 They write, "Blending unit tests, service-level tests and acceptance tests yields faster test suites that still provide confidence the application is working, and are resistant to incidental breakage. As you develop, take care to prune tests that are not pulling their weight. When you fix a bug, implement your regression test at the lowest possible level. Over time, keep an eye on the ratio between the counts of each type of test, as well as the time of your acceptance test suite."
 

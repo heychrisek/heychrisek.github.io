@@ -7,7 +7,7 @@ categories: Ruby Flatiron
 ---
 <h4>Or, evidence that I've learned something in four weeks at Flatiron School.</h4>
 
-{% img right http://chriskohlbrenner.github.io/images/piazza_blog_schedule.png 400 476 %}
+{% img right /images/piazza_blog_schedule.png 400 476 %}
 
 Each student at Flatiron School is expected to write a blog post about every two weeks, but when exactly are blog posts due?  I confirm my dates by referring to a schedule on our Piazza course page (a screenshot appears to the right).
 
@@ -52,7 +52,7 @@ You can see the <a href="https://github.com/chriskohlbrenner/flatiron_blog_sched
 
 It works! Left: original blog schedule on Piazza. Right: my blog schedule.
 
-{% img http://chriskohlbrenner.github.io/images/combine_images.png %}
+{% img /images/combine_images.png %}
 
 
 <h2>Why do all this?</h2>

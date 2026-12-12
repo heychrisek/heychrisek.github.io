@@ -7,7 +7,7 @@ categories: Ruby Gems
 ---
 <h2>What's a gem anyway?</h2>
 
-{% img right http://chriskohlbrenner.github.io/images/what_is_a_gem.png 335 400 %}
+{% img right /images/what_is_a_gem.png 335 400 %}
 What is a gem? According to RubyGems.org, "Each gem has a name, version, and platform." That's literally the first sentence of its answer to that question. Clear as mud.
 
 Simply put, a gem is a packaged Ruby application or library. That's all. It's just Ruby code, arranged in a format that's easy to share.
